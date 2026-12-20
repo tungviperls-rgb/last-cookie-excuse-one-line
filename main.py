@@ -10,22 +10,32 @@ import stat
 from pathlib import Path
 
 ENTRY = (
-    "Grandma left it for Santa at 11:58 with carrots; "
-    "I ate it so he'd finally have to eat his vegetables."
+    "My sister saved the last cookie for our snowman's nose at noon; "
+    "I ate it before he got opinions."
 )
 
 MAX_LENGTH = 120
 
 
 def validate(entry: str) -> None:
-    """Check the entry is one clean line within the length gate."""
-    assert entry, "entry must not be empty"
-    assert "\n" not in entry and "\r" not in entry, "entry must be one line"
-    assert entry == entry.strip(), "entry must not have surrounding whitespace"
-    assert "\t" not in entry and "  " not in entry, "entry must use single spaces only"
+    """Check the entry is one clean line within the length gate.
+
+    Raises ValueError rather than using assert, so the gate still holds
+    when Python runs with -O (which strips assert statements).
+    """
+    if not entry:
+        raise ValueError("entry must not be empty")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be one line")
+    if entry != entry.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    if "\t" in entry or "  " in entry:
+        raise ValueError("entry must use single spaces only")
+    if len(entry) > MAX_LENGTH:
+        raise ValueError(f"entry is {len(entry)} characters, over {MAX_LENGTH}")
     byte_length = len(entry.encode("utf-8"))
-    assert len(entry) <= MAX_LENGTH, f"entry is {len(entry)} characters, over {MAX_LENGTH}"
-    assert byte_length <= MAX_LENGTH, f"entry is {byte_length} bytes, over {MAX_LENGTH}"
+    if byte_length > MAX_LENGTH:
+        raise ValueError(f"entry is {byte_length} bytes, over {MAX_LENGTH}")
 
 
 def main() -> None:
