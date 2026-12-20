@@ -5,8 +5,9 @@
 # last-cookie-excuse-one-line
 
 A tiny Python program that writes one funny excuse, in a single line of at
-most 120 characters, for eating the last Christmas cookie. Version 2: the
-cookie was left out for Santa, next to the carrots.
+most 120 characters, for eating the last Christmas cookie. Version 3: the
+cookie was saved for a snowman's nose. Competition:
+https://make.fun/bounty/u-gentle-badger-68-last-cookie-excuse-a-one-line-6a444f47
 
 ## Run it
 
